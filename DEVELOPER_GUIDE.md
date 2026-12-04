@@ -14,9 +14,13 @@ The complete developer integration guide is available as a dedicated English doc
 <details open>
 <summary><strong>فارسی</strong></summary>
 
+<div dir="rtl" align="right">
+
 راهنمای کامل توسعه‌دهندگان و یکپارچه‌سازی در یک صفحه مستقل فارسی در دسترس است.
 
 [**ورود به راهنمای فارسی ←**](./DEVELOPER_GUIDE.fa.md)
+
+</div>
 
 </details>
 
