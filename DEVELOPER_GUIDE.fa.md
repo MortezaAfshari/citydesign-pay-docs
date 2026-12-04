@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 # راهنمای توسعه‌دهندگان و یکپارچه‌سازی CityDesign Pay (فارسی)
 
 - محصول: CityDesign Pay
@@ -784,3 +786,5 @@ IMP Pay -> CityDesign Pay API -> Hosted Checkout
 CityDesign Pay — Developer Documentation  
 Maintained by CityDesign · https://pay.citydesign.ir  
 GitHub: https://github.com/MortezaAfshari/citydesign-pay-docs
+
+</div>
