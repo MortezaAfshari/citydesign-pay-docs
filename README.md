@@ -1,104 +1,129 @@
-<!-- CityDesign Pay — Developer Documentation -->
-
 <div align="center">
 
 # CityDesign Pay
 
-### زیرساخت یکپارچه پرداخت برای کسب‌وکارهای آنلاین
+### Developer Documentation · مستندات توسعه‌دهندگان
 
-**یک اتصال استاندارد برای دریافت، پیگیری و مدیریت پرداخت‌های اینترنتی؛ با تمرکز بر امنیت، توسعه‌پذیری و تجربه ساده برای پذیرندگان و برنامه‌نویسان.**
+**A merchant payment API for building integrations, plugins and software connectors.**  
+**رابط پرداخت پذیرندگان برای ساخت اتصال‌ها، افزونه‌ها و ماژول‌های نرم‌افزاری.**
 
-[مستندات فنی](./README.md) · [گزارش مشکل](../../issues) · [وب‌سایت](https://pay.citydesign.ir)
+[English & فارسی — Developer Integration Guide](./DEVELOPER_GUIDE.md) · [Report an issue](../../issues) · [Website](https://pay.citydesign.ir)
 
 </div>
 
 ---
 
-## CityDesign Pay چیست؟
+## Start here · از اینجا شروع کنید
 
-**CityDesign Pay** یک زیرساخت پرداخت‌یار برای اتصال کسب‌وکارهای آنلاین به فرایند پرداخت اینترنتی است. هدف آن فراهم‌کردن یک مسیر یکپارچه میان فروشگاه یا وب‌سایت پذیرنده، سرویس پرداخت و درگاه بانکی است؛ به‌طوری‌که توسعه‌دهنده بتواند به‌جای پیاده‌سازی جداگانه منطق پرداخت برای هر پروژه، از یک رابط مشخص و مستند استفاده کند.
+**Developers:** Read the complete bilingual guide before implementing an integration.
 
-این مخزن، مرجع مستندات توسعه‌دهندگان و نویسندگان افزونه است. کد اصلی سامانه پرداخت در این مخزن نگهداری نمی‌شود.
+**برنامه‌نویسان:** پیش از پیاده‌سازی هر اتصال، راهنمای جامع دوزبانه را مطالعه کنید.
 
-## پرداخت چگونه انجام می‌شود؟
+<details open>
+<summary><strong>English</strong></summary>
 
-<div align="center">
+CityDesign Pay provides a merchant-facing API for websites, online stores and business applications. This repository contains public-facing developer documentation for software vendors and plugin authors.
 
-`وب‌سایت پذیرنده` → `افزونه یا اتصال API` → `CityDesign Pay` → `درگاه بانکی`
+Use the guide to understand:
 
-</div>
+- HMAC-SHA256 request authentication
+- Payment creation and idempotency
+- Hosted checkout and redirects
+- Server-side payment status verification
+- Signed webhooks and duplicate-delivery handling
+- Sandbox operations and error handling
+- Security requirements and CMS integration patterns
 
-1. مشتری در وب‌سایت پذیرنده سفارش خود را ثبت می‌کند.
-2. افزونه یا بک‌اند پذیرنده، درخواست پرداخت را طبق قرارداد رسمی API ارسال می‌کند.
-3. CityDesign Pay درخواست را پردازش کرده و در صورت پذیرش، مسیر ادامه پرداخت را در اختیار پذیرنده قرار می‌دهد.
-4. مشتری فرایند پرداخت را در بستر درگاه بانکی تکمیل می‌کند.
-5. نتیجه پرداخت از مسیرهای تعریف‌شده به سامانه پذیرنده اعلام می‌شود.
-6. پذیرنده باید نتیجه را با روش تأیید/استعلام رسمی بررسی کند و صرفاً به پارامترهای بازگشت مرورگر اعتماد نکند.
+The API can be integrated with WordPress/WooCommerce, Joomla, WHMCS, DataLife Engine, Laravel, PHP, Node.js, Python and custom applications.
 
-> جزئیات endpointها، فیلدهای درخواست و پاسخ، امضای درخواست، وضعیت‌ها و قواعد تأیید باید دقیقاً مطابق نسخه منتشرشده قرارداد API در صفحات فنی همین مخزن پیاده‌سازی شوند. تا زمان انتشار هر بخش، از حدس‌زدن نام پارامتر یا رفتار API خودداری کنید.
+**Important:** API availability does not mean that a packaged official plugin exists for every platform. Connector availability and compatibility are explicitly described in the guide.
 
-## چرا CityDesign Pay؟
+</details>
 
-- **یکپارچگی:** یک مسیر اتصال برای پروژه‌ها و فروشگاه‌های مختلف.
-- **توسعه‌پذیری:** امکان ساخت افزونه و اتصال اختصاصی برای پلتفرم‌های متنوع.
-- **امنیت‌محوری:** طراحی اتصال با توجه به احراز هویت، اعتبارسنجی درخواست و تأیید سمت سرور.
-- **قابلیت پیگیری:** تفکیک مراحل ایجاد، بازگشت و بررسی نهایی وضعیت پرداخت.
-- **مناسب توسعه‌دهندگان:** مستندات متمرکز، نمونه‌کد و راهنمای پیاده‌سازی.
+<details open>
+<summary><strong>فارسی</strong></summary>
 
-## چه کسانی می‌توانند از این مستندات استفاده کنند؟
+CityDesign Pay یک API برای اتصال وب‌سایت‌ها، فروشگاه‌های اینترنتی و نرم‌افزارهای کسب‌وکار به فرایند پرداخت ارائه می‌کند. این مخزن، مرجع عمومی مستندات برنامه‌نویسان، شرکت‌های نرم‌افزاری و توسعه‌دهندگان افزونه است.
 
-این مستندات برای توسعه‌دهندگان فروشگاه‌ها، شرکت‌های نرم‌افزاری و سازندگان افزونه تهیه شده است؛ از جمله:
+در راهنمای جامع با این موارد آشنا می‌شوید:
 
-| پلتفرم / فناوری | نوع اتصال موردنظر |
+- احراز هویت درخواست‌ها با HMAC-SHA256
+- ایجاد پرداخت و جلوگیری از درخواست تکراری
+- صفحه پرداخت میزبانی‌شده و هدایت مشتری
+- استعلام و تأیید وضعیت پرداخت از سمت سرور
+- وب‌هوک امضاشده و مدیریت تحویل تکراری
+- محیط آزمایشی، خطاها و روش Retry
+- الزامات امنیتی و الگوهای اتصال CMSها
+
+امکان اتصال برای WordPress/WooCommerce، Joomla، WHMCS، DataLife Engine، Laravel، PHP، Node.js، Python و نرم‌افزارهای اختصاصی وجود دارد.
+
+**نکته مهم:** وجود API به معنی آماده‌بودن افزونه رسمی و بسته‌بندی‌شده برای همه پلتفرم‌ها نیست. وضعیت واقعی هر اتصال و محدودیت سازگاری در راهنمای توسعه‌دهندگان مشخص شده است.
+
+</details>
+
+## Integration flow · جریان اتصال
+
+\`\`\`text
+Customer / مشتری
+       |
+       v
+Merchant website or application / وب‌سایت یا نرم‌افزار پذیرنده
+       |
+       v
+Plugin or backend integration / افزونه یا اتصال بک‌اند
+       |
+       v
+CityDesign Pay API
+       |
+       v
+Hosted checkout / صفحه پرداخت
+       |
+       v
+Configured gateway / درگاه پیکربندی‌شده
+       |
+       v
+Authenticated status verification / استعلام احراز هویت‌شده
+       |
+       v
+Merchant order update / به‌روزرسانی سفارش پذیرنده
+\`\`\`
+
+## Documentation map · نقشه مستندات
+
+| Document | توضیح |
 |---|---|
-| WordPress / WooCommerce | افزونه پرداخت فروشگاهی |
-| Joomla | افزونه یا پلاگین پرداخت |
-| WHMCS | ماژول درگاه پرداخت |
-| DataLife Engine (DLE) | ماژول یا پلاگین پرداخت |
-| Laravel | پکیج یا اتصال بک‌اند |
-| PHP خام | اتصال مستقیم به API |
-| سایر CMSها | افزونه اختصاصی بر اساس قرارداد API |
+| [Developer Integration Guide](./DEVELOPER_GUIDE.md) | راهنمای جامع دوزبانه API، احراز هویت، پرداخت، وب‌هوک، امنیت و ساخت افزونه |
+| [Issues](../../issues) | گزارش ایراد یا پیشنهاد اصلاح مستندات |
+| [CityDesign Pay website](https://pay.citydesign.ir) | وب‌سایت سامانه |
 
-## نقشه مستندات
+## Security principles · اصول امنیتی
 
-| بخش | توضیح |
-|---|---|
-| [احراز هویت](./authentication.md) | روش اعتبارسنجی و امضای درخواست‌ها |
-| [ایجاد پرداخت](./create-payment.md) | ساخت درخواست پرداخت و دریافت پاسخ |
-| [استعلام و تأیید](./verify-payment.md) | بررسی نتیجه نهایی پرداخت |
-| [وب‌هوک و بازگشت](./callbacks.md) | دریافت رویدادها و مدیریت بازگشت |
-| [خطاها](./errors.md) | ساختار خطاها و کدهای پاسخ |
-| [وضعیت‌ها](./payment-statuses.md) | معنی وضعیت‌های تراکنش |
-| [امنیت](./security.md) | الزامات امنیتی اتصال |
-| [نمونه‌ها](./examples/) | نمونه‌کدهای زبان‌های مختلف |
-| [راهنمای افزونه‌ها](./plugins/) | اصول ساخت افزونه برای CMSها |
+- Keep API and webhook secrets on the server only.  
+  کلیدهای API و وب‌هوک را فقط سمت سرور نگهداری کنید.
+- Never commit credentials or real customer/payment data.  
+  اعتبارنامه یا اطلاعات واقعی مشتری و پرداخت را در مخزن منتشر نکنید.
+- Verify payment status through the authenticated API.  
+  وضعیت پرداخت را از طریق API احراز هویت‌شده بررسی کنید.
+- Never trust a browser redirect as proof of payment.  
+  بازگشت مرورگر را اثبات پرداخت تلقی نکنید.
+- Verify webhook signatures and deduplicate event IDs.  
+  امضای وب‌هوک را بررسی و شناسه رویداد را از پردازش تکراری محافظت کنید.
+- Use test credentials for sandbox operations only.  
+  برای عملیات Sandbox فقط از اعتبارنامه آزمایشی استفاده کنید.
 
-*صفحات فوق به‌تدریج و بر اساس قرارداد API تأییدشده تکمیل و منتشر می‌شوند. تا انتشار یک صفحه، آن را مرجع قطعی رفتار API در نظر نگیرید.*
+## Contributing · مشارکت
 
-## اصول مهم پیاده‌سازی
+For documentation corrections or integration questions, open an issue in this repository. Remove secrets and personal/payment data from all examples before submitting.
 
-- کلیدها و اطلاعات محرمانه را فقط در سمت سرور نگهداری کنید.
-- اطلاعات حساس را در کد فرانت‌اند، مخزن عمومی یا لاگ‌های قابل‌دسترسی قرار ندهید.
-- نتیجه پرداخت را فقط پس از تأیید سمت سرور موفق تلقی کنید.
-- درخواست‌های تکراری، timeout و بازگشت چندباره کاربر را در طراحی افزونه مدیریت کنید.
-- مبلغ و واحد پول را دقیقاً مطابق قرارداد API ارسال و ذخیره کنید.
-- برای هر تراکنش، شناسه مرجع و سوابق لازم را جهت پشتیبانی و تطبیق نگهداری کنید.
-
-## مشارکت و گزارش مشکل
-
-برای گزارش ایراد در مستندات یا پیشنهاد اصلاح، از بخش Issues همین مخزن استفاده کنید. هنگام ثبت گزارش، عنوان صفحه، نسخه مستندات و نمونه درخواست/پاسخ (پس از حذف کلیدها و داده‌های محرمانه) را درج کنید.
-
-## زبان مستندات
-
-این مخزن با هدف ارائه مستندات روشن برای توسعه‌دهندگان فارسی‌زبان و بین‌المللی آماده می‌شود. در صورت نیاز، صفحات به‌صورت دوزبانه یا با نسخه انگلیسی مستقل ارائه خواهند شد.
+برای اصلاح مستندات یا پرسش درباره اتصال، در همین مخزن Issue ثبت کنید. پیش از ارسال نمونه‌ها، تمام کلیدها، اطلاعات شخصی و داده‌های واقعی پرداخت را حذف کنید.
 
 ---
 
 <div align="center">
 
 **CityDesign Pay**  
-Developer Documentation · Maintained by CityDesign
+Developer Documentation · مستندات توسعه‌دهندگان
 
-[pay.citydesign.ir](https://pay.citydesign.ir) · [GitHub](https://github.com/MortezaAfshari)
+[pay.citydesign.ir](https://pay.citydesign.ir) · [MortezaAfshari on GitHub](https://github.com/MortezaAfshari)
 
 </div>
