@@ -5,7 +5,7 @@
 - محصول: CityDesign Pay
 - خانواده API: Merchant API v1
 - قرارداد OpenAPI بررسی‌شده: نسخه 1.1.0
-- نشانی پایه API عملیاتی: `https://pay.citydesign.ir`
+- نشانی پایه API عملیاتی: <bdi dir="ltr"><code>https://pay.citydesign.ir</code></bdi>
 - مخاطبان: توسعه‌دهندگان افزونه، شرکت‌های نرم‌افزاری و برنامه‌نویسان اتصال‌دهنده
 
 > **اصل تطبیق با قرارداد:** این راهنما بر اساس قرارداد API بررسی‌شده نوشته شده است. اگر بین این راهنما و قرارداد فعلی OpenAPI اختلافی وجود داشت، حدس نزنید و پیش از انتشار اتصال، موضوع را با پیاده‌سازی فعلی API تطبیق دهید. شناسه‌ها و مقادیر نمونه ساختگی هستند.
@@ -20,11 +20,11 @@ CityDesign Pay یک رابط برنامه‌نویسی برای اتصال وب�
 
 جریان معمول پرداخت:
 
-\`\`\`text
+```text
 مشتری ← وب‌سایت/اپلیکیشن پذیرنده ← افزونه یا بک‌اند پذیرنده
       ← API سیتی‌دیزاین پی ← صفحه پرداخت میزبانی‌شده ← درگاه بانکی
       ← استعلام سمت سرور ← به‌روزرسانی سفارش پذیرنده
-\`\`\`
+```
 
 بک‌اند پذیرنده مسئول ایجاد پرداخت، ذخیره شناسه پرداخت، هدایت مشتری، بررسی وضعیت نهایی و به‌روزرسانی امن سفارش است.
 
@@ -50,9 +50,9 @@ CityDesign Pay یک رابط برنامه‌نویسی برای اتصال وب�
 
 نشانی پایه محیط عملیاتی:
 
-\`\`\`text
+```text
 https://pay.citydesign.ir
-\`\`\`
+```
 
 برای هر پذیرنده فقط از نشانی محیط و کلیدهایی استفاده کنید که در اختیار او قرار گرفته است. نام دامنه استیج یا محیط آزمایشی را حدس نزنید و کلید آزمایشی و عملیاتی را با هم استفاده نکنید.
 
@@ -67,14 +67,14 @@ https://pay.citydesign.ir
 
 اصل حداقل دسترسی را رعایت کنید. مجوزهای موجود در قرارداد بررسی‌شده شامل موارد زیر هستند:
 
-- \`payments.create\`
-- \`payments.read\`
-- \`payments.cancel\`
-- \`sandbox.payments.create\`
-- \`sandbox.payments.read\`
-- \`sandbox.payments.simulate\`
+- <bdi dir="ltr"><code>payments.create</code></bdi>
+- <bdi dir="ltr"><code>payments.read</code></bdi>
+- <bdi dir="ltr"><code>payments.cancel</code></bdi>
+- <bdi dir="ltr"><code>sandbox.payments.create</code></bdi>
+- <bdi dir="ltr"><code>sandbox.payments.read</code></bdi>
+- <bdi dir="ltr"><code>sandbox.payments.simulate</code></bdi>
 
-یک اتصال عملیاتی معمولاً به \`payments.create\` و \`payments.read\` نیاز دارد. مجوز لغو را فقط در صورت پیاده‌سازی واقعی قابلیت لغو اضافه کنید. عملیات Sandbox به کلید محیط آزمایشی و مجوزهای مربوط به Sandbox نیاز دارد.
+یک اتصال عملیاتی معمولاً به <bdi dir="ltr"><code>payments.create</code></bdi> و <bdi dir="ltr"><code>payments.read</code></bdi> نیاز دارد. مجوز لغو را فقط در صورت پیاده‌سازی واقعی قابلیت لغو اضافه کنید. عملیات Sandbox به کلید محیط آزمایشی و مجوزهای مربوط به Sandbox نیاز دارد.
 
 کلیدها را در Git، کد فرانت‌اند یا JavaScript مرورگر قرار ندهید.
 
@@ -84,37 +84,37 @@ https://pay.citydesign.ir
 
 | هدر | توضیح |
 |---|---|
-| \`X-CDP-Key\` | کلید API پذیرنده |
-| \`X-CDP-Timestamp\` | زمان Unix برحسب ثانیه |
-| \`X-CDP-Nonce\` | مقدار یکتای درخواست |
-| \`X-CDP-Signature\` | امضای HMAC-SHA256 به‌صورت Hex |
-| \`Content-Type\` | برای بدنه JSON برابر \`application/json\` |
+| <bdi dir="ltr"><code>X-CDP-Key</code></bdi> | کلید API پذیرنده |
+| <bdi dir="ltr"><code>X-CDP-Timestamp</code></bdi> | زمان Unix برحسب ثانیه |
+| <bdi dir="ltr"><code>X-CDP-Nonce</code></bdi> | مقدار یکتای درخواست |
+| <bdi dir="ltr"><code>X-CDP-Signature</code></bdi> | امضای HMAC-SHA256 به‌صورت Hex |
+| <bdi dir="ltr"><code>Content-Type</code></bdi> | برای بدنه JSON برابر <bdi dir="ltr"><code>application/json</code></bdi> |
 
 ### ۳.۱ پیام استاندارد امضا
 
 امضای درخواست از ترکیب زیر ساخته می‌شود:
 
-\`\`\`text
+```text
 METHOD + "\\n" +
 PATH + "\\n" +
 TIMESTAMP + "\\n" +
 NONCE + "\\n" +
 SHA256_RAW_BODY
-\`\`\`
+```
 
 تعریف اجزا:
 
-- METHOD متد HTTP با حروف بزرگ است؛ مانند \`POST\`.
-- PATH مسیر دقیق API است؛ مانند \`/api/v1/payments\`.
+- METHOD متد HTTP با حروف بزرگ است؛ مانند <bdi dir="ltr"><code>POST</code></bdi>.
+- PATH مسیر دقیق API است؛ مانند <bdi dir="ltr"><code>/api/v1/payments</code></bdi>.
 - TIMESTAMP دقیقاً همان مقداری است که در هدر ارسال می‌شود.
 - NONCE دقیقاً همان مقداری است که در هدر ارسال می‌شود.
 - SHA256_RAW_BODY هش SHA-256 هگزادسیمال بدنه خام و دقیق درخواست است. برای بدنه خالی، هش رشته خالی محاسبه می‌شود.
 
 امضای نهایی:
 
-\`\`\`text
+```text
 hex(HMAC-SHA256(canonical_message, API_SECRET))
-\`\`\`
+```
 
 پس از محاسبه امضا، JSON را دوباره Decode/Encode یا قالب‌بندی نکنید. بایت‌هایی که امضا می‌شوند باید دقیقاً همان بایت‌هایی باشند که در درخواست HTTP ارسال می‌شوند.
 
@@ -126,7 +126,7 @@ Timestamp زمان Unix برحسب ثانیه است. در تنظیمات نمو
 
 ### ۳.۳ نمونه PHP
 
-\`\`\`php
+```php
 <?php
 $method = 'POST';
 $path = '/api/v1/payments';
@@ -157,11 +157,11 @@ $canonical = strtoupper($method) . "\n"
 $signature = hash_hmac('sha256', $canonical, $apiSecret);
 
 // دقیقاً همین متغیر $body را ارسال کنید؛ دوباره JSON را Encode نکنید.
-\`\`\`
+```
 
 ### ۳.۴ نمونه Node.js
 
-\`\`\`javascript
+```javascript
 const crypto = require("node:crypto");
 
 function signRequest({ method, path, timestamp, nonce, rawBody, secret }) {
@@ -183,11 +183,11 @@ const payload = {
   return_url: "https://shop.example.com/payment/return"
 };
 const rawBody = JSON.stringify(payload);
-\`\`\`
+```
 
 ### ۳.۵ نمونه Python
 
-\`\`\`python
+```python
 import hashlib, hmac, json, secrets, time
 
 payload = {
@@ -215,48 +215,48 @@ signature = hmac.new(
     API_SECRET.encode("utf-8"), canonical, hashlib.sha256
 ).hexdigest()
 # دقیقاً بایت‌های raw_body را ارسال کنید.
-\`\`\`
+```
 
 ## ۴. ایجاد پرداخت عملیاتی
 
 مسیر:
 
-\`\`\`http
+```http
 POST /api/v1/payments
-\`\`\`
+```
 
-مجوز لازم: \`payments.create\`
+مجوز لازم: <bdi dir="ltr"><code>payments.create</code></bdi>
 
 هدر الزامی:
 
-\`\`\`http
+```http
 Idempotency-Key: order-123-payment
-\`\`\`
+```
 
 نمونه بدنه:
 
-\`\`\`json
+```json
 {
   "amount": 150000,
   "currency": "IRR",
   "description": "Order 123",
   "return_url": "https://shop.example.com/payment/return"
 }
-\`\`\`
+```
 
 | فیلد | اجباری | توضیح |
 |---|---:|---|
-| \`amount\` | بله | مبلغ عدد صحیح |
-| \`currency\` | بله | یکی از \`IRR\` یا \`IRT\` |
-| \`description\` | خیر | توضیح تا ۲۵۰ کاراکتر |
-| \`return_url\` | بله | نشانی HTTPS تأییدشده پذیرنده |
-| \`checkout_options\` | خیر | تنظیمات اختیاری صفحه پرداخت |
+| <bdi dir="ltr"><code>amount</code></bdi> | بله | مبلغ عدد صحیح |
+| <bdi dir="ltr"><code>currency</code></bdi> | بله | یکی از <bdi dir="ltr"><code>IRR</code></bdi> یا <bdi dir="ltr"><code>IRT</code></bdi> |
+| <bdi dir="ltr"><code>description</code></bdi> | خیر | توضیح تا ۲۵۰ کاراکتر |
+| <bdi dir="ltr"><code>return_url</code></bdi> | بله | نشانی HTTPS تأییدشده پذیرنده |
+| <bdi dir="ltr"><code>checkout_options</code></bdi> | خیر | تنظیمات اختیاری صفحه پرداخت |
 
-محدوده مبلغ بررسی‌شده برای ایجاد پرداخت عملیاتی از \`100\` تا \`100000000000\` در واحد پول ارسالی است. نشانی بازگشت باید HTTPS و روی پورت ۴۴۳ باشد، اطلاعات ورود در URL نداشته باشد و دامنه آن برای پذیرنده تأیید شده باشد.
+محدوده مبلغ بررسی‌شده برای ایجاد پرداخت عملیاتی از <bdi dir="ltr"><code>100</code></bdi> تا <bdi dir="ltr"><code>100000000000</code></bdi> در واحد پول ارسالی است. نشانی بازگشت باید HTTPS و روی پورت ۴۴۳ باشد، اطلاعات ورود در URL نداشته باشد و دامنه آن برای پذیرنده تأیید شده باشد.
 
 ### ۴.۱ Idempotency و جلوگیری از پرداخت تکراری
 
-هدر \`Idempotency-Key\` باید بین ۸ تا ۱۰۰ کاراکتر باشد و از حروف، اعداد، نقطه، زیرخط، دونقطه یا خط تیره تشکیل شود.
+هدر <bdi dir="ltr"><code>Idempotency-Key</code></bdi> باید بین ۸ تا ۱۰۰ کاراکتر باشد و از حروف، اعداد، نقطه، زیرخط، دونقطه یا خط تیره تشکیل شود.
 
 - برای هر تلاش منطقی پرداخت، یک کلید پایدار انتخاب کنید.
 - اگر نتیجه درخواست نامشخص شد، همان کلید و همان بدنه را مجدداً استفاده کنید.
@@ -268,9 +268,9 @@ Idempotency-Key: order-123-payment
 
 ### ۴.۲ پاسخ ایجاد پرداخت
 
-ایجاد موفق معمولاً پاسخ HTTP \`201\` دارد. نمونه شکل پاسخ:
+ایجاد موفق معمولاً پاسخ HTTP <bdi dir="ltr"><code>201</code></bdi> دارد. نمونه شکل پاسخ:
 
-\`\`\`json
+```json
 {
   "id": "0123456789abcdef0123456789abcdef",
   "order_code": "12345",
@@ -287,21 +287,21 @@ Idempotency-Key: order-123-payment
   "request_id": "request-example",
   "checkout_url": "https://pay.citydesign.ir/pay/EXAMPLE_TOKEN"
 }
-\`\`\`
+```
 
-تمام مقادیر نمونه و ساختگی هستند. شناسه غیرشفاف \`id\` را به سفارش پذیرنده متصل و ذخیره کنید. فقط پس از اعتبارسنجی مبدأ HTTPS مورد انتظار CityDesign Pay، مشتری را به \`checkout_url\` هدایت کنید.
+تمام مقادیر نمونه و ساختگی هستند. شناسه غیرشفاف <bdi dir="ltr"><code>id</code></bdi> را به سفارش پذیرنده متصل و ذخیره کنید. فقط پس از اعتبارسنجی مبدأ HTTPS مورد انتظار CityDesign Pay، مشتری را به <bdi dir="ltr"><code>checkout_url</code></bdi> هدایت کنید.
 
-پاسخ HTTP \`202\` ممکن است به معنی بررسی دستی ریسک باشد و به معنی پرداخت موفق نیست. تصمیم مسدودسازی ریسک ممکن است \`403\` باشد. در هر دو حالت سفارش را پرداخت‌نشده نگه دارید.
+پاسخ HTTP <bdi dir="ltr"><code>202</code></bdi> ممکن است به معنی بررسی دستی ریسک باشد و به معنی پرداخت موفق نیست. تصمیم مسدودسازی ریسک ممکن است <bdi dir="ltr"><code>403</code></bdi> باشد. در هر دو حالت سفارش را پرداخت‌نشده نگه دارید.
 
 ## ۵. قواعد واحد پول
 
-API برای ایجاد پرداخت عملیاتی، \`IRR\` و \`IRT\` را می‌پذیرد.
+API برای ایجاد پرداخت عملیاتی، <bdi dir="ltr"><code>IRR</code></bdi> و <bdi dir="ltr"><code>IRT</code></bdi> را می‌پذیرد.
 
 - IRR ریال و IRT تومان است.
 - ورودی IRT در داخل سامانه به نمایش استاندارد IRR تبدیل می‌شود.
-- فیلدهای \`amount\`، \`fee_amount\` و \`net_amount\` با واحد پول درخواست اولیه هستند.
-- فیلدهای دارای پسوند \`_irr\` مقادیر استاندارد ریالی هستند.
-- \`display_amount_irt\` صرفاً برای نمایش است.
+- فیلدهای <bdi dir="ltr"><code>amount</code></bdi>، <bdi dir="ltr"><code>fee_amount</code></bdi> و <bdi dir="ltr"><code>net_amount</code></bdi> با واحد پول درخواست اولیه هستند.
+- فیلدهای دارای پسوند <bdi dir="ltr"><code>_irr</code></bdi> مقادیر استاندارد ریالی هستند.
+- <bdi dir="ltr"><code>display_amount_irt</code></bdi> صرفاً برای نمایش است.
 
 واحد پول را از تعداد رقم‌های مبلغ حدس نزنید و مبلغ را دوبار تبدیل نکنید. مبلغ و واحد پول پاسخ را با همان واحد سفارش اولیه مقایسه کنید.
 
@@ -310,32 +310,32 @@ API برای ایجاد پرداخت عملیاتی، \`IRR\` و \`IRT\` را م
 پس از دریافت پاسخ معتبر:
 
 ۱. موفق‌بودن پاسخ HTTP و ساختار JSON را بررسی کنید.
-۲. وجود \`id\` و \`checkout_url\` را الزامی بدانید.
+۲. وجود <bdi dir="ltr"><code>id</code></bdi> و <bdi dir="ltr"><code>checkout_url</code></bdi> را الزامی بدانید.
 ۳. مبدأ URL پرداخت را اعتبارسنجی کنید.
 ۴. شناسه پرداخت و ارتباط آن با سفارش را ذخیره کنید.
 ۵. مشتری را به URL برگشتی هدایت کنید.
 
-مقادیر اختیاری \`checkout_options.redirect_mode\` عبارت‌اند از \`manual\` و \`auto\`؛ مقدار پیش‌فرض \`manual\` است.
+مقادیر اختیاری <bdi dir="ltr"><code>checkout_options.redirect_mode</code></bdi> عبارت‌اند از <bdi dir="ltr"><code>manual</code></bdi> و <bdi dir="ltr"><code>auto</code></bdi>؛ مقدار پیش‌فرض <bdi dir="ltr"><code>manual</code></bdi> است.
 
-\`\`\`json
+```json
 {
   "checkout_options": {
     "redirect_mode": "manual"
   }
 }
-\`\`\`
+```
 
-حالت \`auto\` درخواست می‌کند که در صورت وجود دقیقاً یک درگاه فعال و پیکربندی‌شده، هدایت خودکار از صفحه پرداخت میزبانی‌شده با POST محافظت‌شده در برابر CSRF انجام شود. اگر وضعیت آمادگی درگاه مبهم باشد، صفحه پرداخت میزبانی‌شده نمایش داده می‌شود. هدایت خودکار تضمین‌شده نیست.
+حالت <bdi dir="ltr"><code>auto</code></bdi> درخواست می‌کند که در صورت وجود دقیقاً یک درگاه فعال و پیکربندی‌شده، هدایت خودکار از صفحه پرداخت میزبانی‌شده با POST محافظت‌شده در برابر CSRF انجام شود. اگر وضعیت آمادگی درگاه مبهم باشد، صفحه پرداخت میزبانی‌شده نمایش داده می‌شود. هدایت خودکار تضمین‌شده نیست.
 
 ## ۷. استعلام وضعیت پرداخت
 
 مسیر:
 
-\`\`\`http
+```http
 GET /api/v1/payments/{paymentId}
-\`\`\`
+```
 
-مجوز لازم: \`payments.read\`
+مجوز لازم: <bdi dir="ltr"><code>payments.read</code></bdi>
 
 شناسه پرداخت همان شناسه غیرشفاف ۳۲ کاراکتری هگزادسیمال پاسخ ایجاد پرداخت است؛ نه کد سفارش پنج‌رقمی.
 
@@ -345,12 +345,12 @@ GET /api/v1/payments/{paymentId}
 
 | وضعیت | مفهوم | اقدام پذیرنده |
 |---|---|---|
-| \`pending\` | ایجاد شده، تکمیل نشده | پرداخت‌نشده بماند |
-| \`processing\` | در حال پردازش | پرداخت‌نشده بماند |
-| \`paid\` | با موفقیت تأیید شده | پس از اعتبارسنجی تکمیل شود |
-| \`failed\` | ناموفق | پرداخت‌نشده بماند |
-| \`expired\` | منقضی | پرداخت‌نشده بماند |
-| \`cancelled\` | لغوشده | پرداخت‌نشده بماند |
+| <bdi dir="ltr"><code>pending</code></bdi> | ایجاد شده، تکمیل نشده | پرداخت‌نشده بماند |
+| <bdi dir="ltr"><code>processing</code></bdi> | در حال پردازش | پرداخت‌نشده بماند |
+| <bdi dir="ltr"><code>paid</code></bdi> | با موفقیت تأیید شده | پس از اعتبارسنجی تکمیل شود |
+| <bdi dir="ltr"><code>failed</code></bdi> | ناموفق | پرداخت‌نشده بماند |
+| <bdi dir="ltr"><code>expired</code></bdi> | منقضی | پرداخت‌نشده بماند |
+| <bdi dir="ltr"><code>cancelled</code></bdi> | لغوشده | پرداخت‌نشده بماند |
 
 پیش از ثبت سفارش به‌عنوان پرداخت‌شده، همه موارد زیر را بررسی کنید:
 
@@ -358,7 +358,7 @@ GET /api/v1/payments/{paymentId}
 - شناسه پاسخ با شناسه ذخیره‌شده سفارش یکسان باشد.
 - مبلغ و واحد پول با سفارش اولیه برابر باشد.
 - پرداخت متعلق به پذیرنده احراز هویت‌شده با API Key باشد.
-- وضعیت دقیقاً \`paid\` باشد.
+- وضعیت دقیقاً <bdi dir="ltr"><code>paid</code></bdi> باشد.
 - سفارش قبلاً تکمیل یا تحویل نشده باشد.
 
 بازگشت مرورگر، پارامتر URL، Callback جاوااسکریپت، تصویر رسید یا وب‌هوک تأییدنشده کافی نیست.
@@ -367,28 +367,28 @@ GET /api/v1/payments/{paymentId}
 
 مسیر:
 
-\`\`\`http
+```http
 POST /api/v1/payments/{paymentId}/cancel
-\`\`\`
+```
 
-مجوز لازم: \`payments.cancel\`
+مجوز لازم: <bdi dir="ltr"><code>payments.cancel</code></bdi>
 
 بدنه اختیاری:
 
-\`\`\`json
+```json
 { "reason": "customer_cancelled" }
-\`\`\`
+```
 
-لغو فقط زمانی مجاز است که وضعیت پرداخت \`pending\` باشد و درخواست به درگاه آغاز نشده باشد. این عملیات Refund یا برگشت بانکی نیست.
+لغو فقط زمانی مجاز است که وضعیت پرداخت <bdi dir="ltr"><code>pending</code></bdi> باشد و درخواست به درگاه آغاز نشده باشد. این عملیات Refund یا برگشت بانکی نیست.
 
 پاسخ‌های معمول:
 
-- \`200\`: لغو شده یا قبلاً لغو شده است.
-- \`404\`: پرداخت در محدوده پذیرنده احراز هویت‌شده یافت نشده است.
-- \`409\`: پرداخت در حال پردازش است یا درخواست درگاه شروع شده است.
-- \`403\`: مجوز لغو وجود ندارد.
+- <bdi dir="ltr"><code>200</code></bdi>: لغو شده یا قبلاً لغو شده است.
+- <bdi dir="ltr"><code>404</code></bdi>: پرداخت در محدوده پذیرنده احراز هویت‌شده یافت نشده است.
+- <bdi dir="ltr"><code>409</code></bdi>: پرداخت در حال پردازش است یا درخواست درگاه شروع شده است.
+- <bdi dir="ltr"><code>403</code></bdi>: مجوز لغو وجود ندارد.
 
-لغو تکراری ممکن است \`duplicate: true\` برگرداند.
+لغو تکراری ممکن است <bdi dir="ltr"><code>duplicate: true</code></bdi> برگرداند.
 
 ## ۹. محیط آزمایشی Sandbox
 
@@ -398,47 +398,47 @@ Endpointهای Sandbox شبیه‌سازی ایزوله هستند و تراکن
 
 ایجاد:
 
-\`\`\`http
+```http
 POST /api/v1/sandbox/payments
-\`\`\`
+```
 
-مجوز: \`sandbox.payments.create\`
+مجوز: <bdi dir="ltr"><code>sandbox.payments.create</code></bdi>
 
 نمونه:
 
-\`\`\`json
+```json
 {
   "order_code": "SHOP-ORDER-123",
   "amount": 150000,
   "currency": "IRR"
 }
-\`\`\`
+```
 
 ایجاد پرداخت Sandbox در قرارداد بررسی‌شده فقط IRR را می‌پذیرد.
 
 استعلام:
 
-\`\`\`http
+```http
 GET /api/v1/sandbox/payments/{paymentId}
-\`\`\`
+```
 
-مجوز: \`sandbox.payments.read\`
+مجوز: <bdi dir="ltr"><code>sandbox.payments.read</code></bdi>
 
 شبیه‌سازی:
 
-\`\`\`http
+```http
 POST /api/v1/sandbox/payments/{paymentId}/simulate
-\`\`\`
+```
 
-مجوز: \`sandbox.payments.simulate\`
+مجوز: <bdi dir="ltr"><code>sandbox.payments.simulate</code></bdi>
 
 نمونه:
 
-\`\`\`json
+```json
 { "outcome": "succeeded" }
-\`\`\`
+```
 
-نتایج پشتیبانی‌شده \`succeeded\`، \`failed\` و \`timeout\` هستند. موفقیت شبیه‌سازی‌شده، پرداخت عملیاتی نیست و تسویه بانکی واقعی ایجاد نمی‌کند.
+نتایج پشتیبانی‌شده <bdi dir="ltr"><code>succeeded</code></bdi>، <bdi dir="ltr"><code>failed</code></bdi> و <bdi dir="ltr"><code>timeout</code></bdi> هستند. موفقیت شبیه‌سازی‌شده، پرداخت عملیاتی نیست و تسویه بانکی واقعی ایجاد نمی‌کند.
 
 ## ۱۰. وب‌هوک‌ها
 
@@ -458,28 +458,28 @@ POST /api/v1/sandbox/payments/{paymentId}/simulate
 
 | هدر | توضیح |
 |---|---|
-| \`X-CDP-Timestamp\` | زمان Unix |
-| \`X-CDP-Signature\` | امضای HMAC-SHA256 |
-| \`X-CDP-Event-Id\` | شناسه پایدار تحویل |
-| \`X-CDP-Event\` | نام رویداد |
+| <bdi dir="ltr"><code>X-CDP-Timestamp</code></bdi> | زمان Unix |
+| <bdi dir="ltr"><code>X-CDP-Signature</code></bdi> | امضای HMAC-SHA256 |
+| <bdi dir="ltr"><code>X-CDP-Event-Id</code></bdi> | شناسه پایدار تحویل |
+| <bdi dir="ltr"><code>X-CDP-Event</code></bdi> | نام رویداد |
 
 پیام استاندارد امضا:
 
-\`\`\`text
+```text
 TIMESTAMP + "\\n" + EVENT_ID + "\\n" + RAW_BODY
-\`\`\`
+```
 
 امضا:
 
-\`\`\`text
+```text
 hex(HMAC-SHA256(canonical_message, WEBHOOK_SECRET))
-\`\`\`
+```
 
 برخلاف امضای درخواست API، امضای وب‌هوک شامل متد HTTP یا مسیر نیست. بدنه خام و شناسه رویداد موجود در هدر امضاشده را دقیقاً بررسی کنید.
 
 ### نمونه بررسی وب‌هوک در PHP
 
-\`\`\`php
+```php
 <?php
 $rawBody = file_get_contents('php://input') ?: '';
 $timestamp = $_SERVER['HTTP_X_CDP_TIMESTAMP'] ?? '';
@@ -511,13 +511,13 @@ if (!is_array($event) || ($event['event'] ?? '') !== $eventHeader) {
 // مالکیت پذیرنده و ساختار داده را بررسی کنید؛
 // شناسه رویداد را به‌شکل اتمیک ذخیره کنید؛
 // پردازش Idempotent را در صف قرار دهید؛ سپس پاسخ موفق بدهید.
-\`\`\`
+```
 
 این قطعه فقط الگوی بررسی امضاست و یک گیرنده کامل عملیاتی نیست. سیاست واقعی بازه زمانی تنظیم‌شده را اعمال کنید. شناسه رویداد را با قید یکتا یا روش اتمیک معادل ذخیره کنید. فقط پس از پذیرش پایدار رویداد پاسخ 2xx بدهید. تحویل تکراری نباید باعث تکرار تکمیل سفارش یا اثر مالی شود.
 
 فهرست رویدادهای موجود در Registry بررسی‌شده:
 
-\`\`\`text
+```text
 payment.paid
 payment.failed
 payment.expired
@@ -532,7 +532,7 @@ settlement.failed
 reconciliation.mismatch
 merchant.status_changed
 api_key.rotated
-\`\`\`
+```
 
 دردسترس‌بودن هر رویداد به عملیات مربوط و تنظیمات پذیرنده بستگی دارد؛ فرض نکنید تمام رویدادها برای همه پرداخت‌ها ارسال می‌شوند.
 
@@ -540,25 +540,25 @@ Worker بررسی‌شده برای تحویل وب‌هوک از رکوردها
 
 ## ۱۱. خطاها و سیاست Retry
 
-API خطاها را به‌صورت JSON و معمولاً با فیلد \`error\` برمی‌گرداند.
+API خطاها را به‌صورت JSON و معمولاً با فیلد <bdi dir="ltr"><code>error</code></bdi> برمی‌گرداند.
 
 | HTTP | مفهوم | اقدام |
 |---|---|---|
-| \`200\` | استعلام یا عملیات موفق | داده پاسخ را اعتبارسنجی کنید |
-| \`201\` | منبع ایجاد شد | شناسه‌ها را ذخیره کنید |
-| \`202\` | بررسی دستی ریسک | سفارش را پرداخت‌نشده نگه دارید |
-| \`400\` | داده درخواست نامعتبر یا ناقص | درخواست را اصلاح کنید |
-| \`401\` | خطای احراز هویت یا امضا | کلید، Secret، زمان، Nonce و بدنه خام را بررسی کنید |
-| \`403\` | محدودیت مجوز، محیط یا سیاست | مجوز و محیط را بررسی کنید |
-| \`404\` | منبع در محدوده پذیرنده یافت نشد | شناسه و پذیرنده را بررسی کنید |
-| \`409\` | Replay، تعارض Idempotency یا لغو ناایمن | مطابق عملیات بازیابی کنید |
-| \`422\` | خطای اعتبارسنجی | فیلدها را اصلاح کنید |
-| \`429\` | محدودیت نرخ درخواست | با فاصله افزایشی Retry کنید |
-| \`500\` | خطای داخلی | نتیجه پرداخت را نامشخص فرض کنید |
+| <bdi dir="ltr"><code>200</code></bdi> | استعلام یا عملیات موفق | داده پاسخ را اعتبارسنجی کنید |
+| <bdi dir="ltr"><code>201</code></bdi> | منبع ایجاد شد | شناسه‌ها را ذخیره کنید |
+| <bdi dir="ltr"><code>202</code></bdi> | بررسی دستی ریسک | سفارش را پرداخت‌نشده نگه دارید |
+| <bdi dir="ltr"><code>400</code></bdi> | داده درخواست نامعتبر یا ناقص | درخواست را اصلاح کنید |
+| <bdi dir="ltr"><code>401</code></bdi> | خطای احراز هویت یا امضا | کلید، Secret، زمان، Nonce و بدنه خام را بررسی کنید |
+| <bdi dir="ltr"><code>403</code></bdi> | محدودیت مجوز، محیط یا سیاست | مجوز و محیط را بررسی کنید |
+| <bdi dir="ltr"><code>404</code></bdi> | منبع در محدوده پذیرنده یافت نشد | شناسه و پذیرنده را بررسی کنید |
+| <bdi dir="ltr"><code>409</code></bdi> | Replay، تعارض Idempotency یا لغو ناایمن | مطابق عملیات بازیابی کنید |
+| <bdi dir="ltr"><code>422</code></bdi> | خطای اعتبارسنجی | فیلدها را اصلاح کنید |
+| <bdi dir="ltr"><code>429</code></bdi> | محدودیت نرخ درخواست | با فاصله افزایشی Retry کنید |
+| <bdi dir="ltr"><code>500</code></bdi> | خطای داخلی | نتیجه پرداخت را نامشخص فرض کنید |
 
 شناسه‌های خطای شناخته‌شده:
 
-\`\`\`text
+```text
 missing_auth_headers
 timestamp_out_of_range
 invalid_merchant_key
@@ -571,7 +571,7 @@ idempotency_key_required
 sandbox_requires_test_key
 payment_not_found
 payment_cancel_not_safe
-\`\`\`
+```
 
 خطاهای ناشناخته را نیز به‌شکل امن مدیریت کنید.
 
@@ -583,7 +583,7 @@ payment_cancel_not_safe
 
 ساختار پیشنهادی:
 
-\`\`\`text
+```text
 integration/
   config/
   src/
@@ -606,7 +606,7 @@ integration/
     StatusVerification
     Webhook
     Idempotency
-\`\`\`
+```
 
 چرخه پیشنهادی پرداخت:
 
@@ -618,12 +618,12 @@ integration/
 ۶. مشتری را به URL پرداخت معتبر هدایت کنید.
 ۷. هنگام بازگشت مرورگر، وضعیت را از API و سمت سرور استعلام کنید.
 ۸. شناسه، مبلغ، واحد پول، پذیرنده و وضعیت را بررسی کنید.
-۹. فقط پس از تأیید \`paid\` و فقط یک بار سفارش را تکمیل کنید.
+۹. فقط پس از تأیید <bdi dir="ltr"><code>paid</code></bdi> و فقط یک بار سفارش را تکمیل کنید.
 ۱۰. وب‌هوک امضاشده را به‌شکل Idempotent پردازش کنید.
 
 ### WordPress و WooCommerce
 
-کلیدها را سمت سرور ذخیره کنید. دسترسی صفحه تنظیمات را به مدیر مجاز محدود کنید. از HTTP API وردپرس یا کلاینت امن استفاده کنید. در WooCommerce شناسه پرداخت را در متادیتای سفارش ذخیره کنید و فقط پس از استعلام احراز هویت‌شده، \`payment_complete\` را فراخوانی کنید. برای همگام‌سازی غیرهم‌زمان از وب‌هوک استفاده کنید. Secret را در JavaScript یا پاسخ REST قرار ندهید.
+کلیدها را سمت سرور ذخیره کنید. دسترسی صفحه تنظیمات را به مدیر مجاز محدود کنید. از HTTP API وردپرس یا کلاینت امن استفاده کنید. در WooCommerce شناسه پرداخت را در متادیتای سفارش ذخیره کنید و فقط پس از استعلام احراز هویت‌شده، <bdi dir="ltr"><code>payment_complete</code></bdi> را فراخوانی کنید. برای همگام‌سازی غیرهم‌زمان از وب‌هوک استفاده کنید. Secret را در JavaScript یا پاسخ REST قرار ندهید.
 
 ### Joomla
 
@@ -637,11 +637,11 @@ integration/
 
 سورس یک Connector برای IMP Pay در سورس برنامه CityDesign Pay وجود دارد. جریان موردنظر:
 
-\`\`\`text
+```text
 IMP Pay -> CityDesign Pay API -> Hosted Checkout
         -> درگاه پیکربندی‌شده -> استعلام احراز هویت‌شده
         -> IMP Pay
-\`\`\`
+```
 
 مسیر دقیق کشف درگاه به هسته IMP Pay نصب‌شده بستگی دارد. پیش از انتخاب مسیر نصب یا تغییر جدول‌های خصوصی سفارش، نسخه واقعی هسته نصب‌شده را بررسی کنید. صندوق ورودی مستقل وب‌هوک می‌تواند رویداد امضاشده را پایدار دریافت کند، اما حدس نمی‌زند و مستقیماً جدول‌های خصوصی IMP Pay را تغییر نمی‌دهد. سازگاری زنده باید روی نصب واقعی تأیید شود.
 
@@ -720,7 +720,7 @@ IMP Pay -> CityDesign Pay API -> Hosted Checkout
 
 ## ۱۵. نسخه‌بندی و پشتیبانی
 
-مسیر API بررسی‌شده \`/api/v1\` و نسخه قرارداد OpenAPI بررسی‌شده \`1.1.0\` است.
+مسیر API بررسی‌شده <bdi dir="ltr"><code>/api/v1</code></bdi> و نسخه قرارداد OpenAPI بررسی‌شده <bdi dir="ltr"><code>1.1.0</code></bdi> است.
 
 کد ارتباط با API را از منطق CMS جدا نگه دارید. فیلدهای ناشناخته پاسخ را بدون خطا مدیریت کنید. به فیلدهای داخلی مستندن‌شده‌نشده وابسته نشوید. پیش از ارتقا، قرارداد جاری را بررسی کنید.
 
@@ -752,7 +752,7 @@ IMP Pay -> CityDesign Pay API -> Hosted Checkout
 
 ## Quick reference / خلاصه سریع
 
-\`\`\`text
+```text
 1. Obtain authorized merchant credentials.
    دریافت کلیدهای مجاز پذیرنده
 
@@ -776,7 +776,7 @@ IMP Pay -> CityDesign Pay API -> Hosted Checkout
 
 8. Verify and deduplicate signed webhooks.
    بررسی امضا و جلوگیری از پردازش تکراری وب‌هوک
-\`\`\`
+```
 
 **Source of truth / مرجع نهایی وضعیت پرداخت:** authenticated server-side payment status.  
 **مرجع نهایی وضعیت پرداخت:** استعلام احراز هویت‌شده سمت سرور؛ نه بازگشت مرورگر و نه وب‌هوک تأییدنشده.
