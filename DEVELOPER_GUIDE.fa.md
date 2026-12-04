@@ -20,11 +20,13 @@ CityDesign Pay یک رابط برنامه‌نویسی برای اتصال وب�
 
 جریان معمول پرداخت:
 
-```text
-مشتری ← وب‌سایت/اپلیکیشن پذیرنده ← افزونه یا بک‌اند پذیرنده
-      ← API سیتی‌دیزاین پی ← صفحه پرداخت میزبانی‌شده ← درگاه بانکی
-      ← استعلام سمت سرور ← به‌روزرسانی سفارش پذیرنده
-```
+**جریان معمول پرداخت:**
+
+1. مشتری در وب‌سایت یا اپلیکیشن پذیرنده سفارش را ثبت می‌کند.
+2. بک‌اند پذیرنده از طریق افزونه یا اتصال اختصاصی، درخواست پرداخت را به API ارسال می‌کند.
+3. مشتری به صفحه پرداخت میزبانی‌شده هدایت می‌شود و پرداخت بانکی را انجام می‌دهد.
+4. بک‌اند پذیرنده وضعیت پرداخت را از سمت سرور استعلام می‌کند.
+5. پس از تأیید نهایی، سفارش پذیرنده به‌روزرسانی می‌شود.
 
 بک‌اند پذیرنده مسئول ایجاد پرداخت، ذخیره شناسه پرداخت، هدایت مشتری، بررسی وضعیت نهایی و به‌روزرسانی امن سفارش است.
 
@@ -752,31 +754,39 @@ IMP Pay -> CityDesign Pay API -> Hosted Checkout
 
 ## Quick reference / خلاصه سریع
 
-```text
-1. Obtain authorized merchant credentials.
+## خلاصه سریع
+
+1. <bdi dir="ltr">Obtain authorized merchant credentials.</bdi>
+
    دریافت کلیدهای مجاز پذیرنده
 
-2. Sign the exact request body with HMAC-SHA256.
+2. <bdi dir="ltr">Sign the exact request body with HMAC-SHA256.</bdi>
+
    امضای دقیق بدنه درخواست با HMAC-SHA256
 
-3. Create payment with an Idempotency-Key.
-   ایجاد پرداخت با Idempotency-Key
+3. <bdi dir="ltr">Create payment with an Idempotency-Key.</bdi>
 
-4. Save payment ID and redirect to checkout_url.
-   ذخیره شناسه پرداخت و هدایت به checkout_url
+   ایجاد پرداخت با کلید جلوگیری از درخواست تکراری
 
-5. Verify status server-side.
+4. <bdi dir="ltr">Save payment ID and redirect to checkout_url.</bdi>
+
+   ذخیره شناسه پرداخت و هدایت مشتری به صفحه پرداخت
+
+5. <bdi dir="ltr">Verify status server-side.</bdi>
+
    استعلام وضعیت از سمت سرور
 
-6. Match payment ID, amount and currency.
-   تطبیق شناسه، مبلغ و واحد پول
+6. <bdi dir="ltr">Match payment ID, amount and currency.</bdi>
 
-7. Fulfill only after confirmed paid status.
-   تکمیل سفارش فقط پس از تأیید paid
+   تطبیق شناسه پرداخت، مبلغ و واحد پول
 
-8. Verify and deduplicate signed webhooks.
-   بررسی امضا و جلوگیری از پردازش تکراری وب‌هوک
-```
+7. <bdi dir="ltr">Fulfill only after confirmed paid status.</bdi>
+
+   تکمیل سفارش فقط پس از تأیید وضعیت پرداخت
+
+8. <bdi dir="ltr">Verify and deduplicate signed webhooks.</bdi>
+
+   بررسی امضای وب‌هوک و جلوگیری از پردازش تکراری
 
 **Source of truth / مرجع نهایی وضعیت پرداخت:** authenticated server-side payment status.  
 **مرجع نهایی وضعیت پرداخت:** استعلام احراز هویت‌شده سمت سرور؛ نه بازگشت مرورگر و نه وب‌هوک تأییدنشده.
